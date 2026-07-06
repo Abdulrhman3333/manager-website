@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خيركم | Executive OS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+--ink: #35b43c;            /* أزرق نيلي عميق جداً (الخلفية الأساسية المريحة للعين) */
+  --surface: #0a5f30;        /* أزرق بحري مصقول (للقائمة الجانبية والبطاقات) */
+  --surface-raised: #2B3C5E; /* درجة أزرق مشرق (للحقول المرتفعة والقوائم المنسدلة) */
+  --surface-hover: #384E7A;  /* تأثير تفاعلي ناعم وحديث عند التمرير */
+  --border: rgba(73, 199, 140, 0.06);   /* خطوط نحيفة بلمحة نعناعية خفيفة */
+  --border-strong: rgba(73, 199, 140, 0.15); 
+  --emerald: #49C78C;        /* الأخضر النعناعي الحيوي والمشرق (اللون الأساسي للهوية) */
+  --emerald-deep: #2E9E67;
+  --emerald-soft: rgba(73, 199, 140, 0.12);
+  --gold: #F59E0B;           /* لمسات كهرمانية دافئة متناسقة مع الأزرق */
+  --gold-soft: rgba(245, 158, 11, 0.1);
+  --text: #F8FAFC;           /* أبيض ناصع معالج رقمياً لأعلى وضوح وقراءة */
+  --text-muted: #cbd3dd;     /* نصوص ثانوية ناعمة ومريحة */
+  --text-faint: #64748B;     /* درجات معتمة أنيقة للعناصر غير النشطة */
+  --red: #F43F5E;            /* أحمر نيون هادئ وعصري */
+  --red-soft: rgba(244, 63, 94, 0.1);
+  --amber: #F59E0B;
+  --amber-soft: rgba(245, 158, 11, 0.1);
+  --green-status: #49C78C;
+  --green-soft: rgba(73, 199, 140, 0.12);
+  --blue: #38BDF8;           /* الأزرق السماوي التقني للمؤشرات الحديثة */
+  --blue-soft: rgba(56, 189, 248, 0.1);
+  --font-display: 'Noto Kufi Arabic', sans-serif;
+  --font-body: 'IBM Plex Sans Arabic', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --r-sm: 10px; --r: 14px; --r-lg: 20px; 
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--ink);
+  color:var(--text);
+  font-family:var(--font-body);
+  font-size:14px;
+  min-height:100vh;
+}
+::-webkit-scrollbar{width:8px;height:8px;}
+::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:8px;}
+::-webkit-scrollbar-track{background:transparent;}
+a{color:inherit;}
+button{font-family:inherit;cursor:pointer;}
+input,select,textarea{font-family:inherit;}
+
+.app{display:flex;min-height:100vh;}
+
+/* ---------- sidebar ---------- */
+.sidebar{
+  width:252px;flex-shrink:0;
+  background:var(--surface);
+  border-left:1px solid var(--border);
+  display:flex;flex-direction:column;
+  padding:20px 14px;
+  position:sticky;top:0;height:100vh;
+}
+.brand{display:flex;align-items:center;gap:10px;padding:6px 8px 22px;}
+.brand-mark{
+  width:36px;height:36px;border-radius:10px;
+  background:linear-gradient(160deg,var(--emerald),var(--emerald-deep));
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-weight:700;color:#06120D;font-size:16px;flex-shrink:0;
+}
+.brand-text{display:flex;flex-direction:column;line-height:1.25;}
+.brand-title{font-family:var(--font-display);font-weight:600;font-size:15px;}
+.brand-sub{font-size:11px;color:var(--text-faint);letter-spacing:.02em;}
+
+.nav{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;overflow-y:auto;}
+.nav-item{
+  display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:var(--r-sm);
+  color:#FFFFFF;font-size:13.5px;border-right:2px solid transparent;
+  transition:background .15s ease,color .15s ease;white-space:nowrap;
+}
+.nav-item svg{width:17px;height:17px;flex-shrink:0;opacity:.85;}
+.nav-item:hover{background:var(--surface-hover);color:var(--text);}
+.nav-item.active{background:var(--emerald-soft);color:var(--emerald);border-right-color:var(--emerald);}
+.nav-item.active svg{opacity:1;}
+.nav-divider{height:1px;background:var(--border);margin:10px 4px;}
+.sidebar-foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--border);}
+.google-pill{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:var(--r-sm);background:var(--surface-raised);font-size:12px;color:var(--text-muted);}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green-status);flex-shrink:0;}
+
+/* تأثير العوم الانسيابي الفاخر للشعار */
+@keyframes floatAnimation {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0px); }
+}
+.floating-logo {
+  animation: floatAnimation 3.5s ease-in-out infinite;
+}
+
+/* ---------- main ---------- */
+.main{flex:1;min-width:0;display:flex;flex-direction:column;}
+.topbar{
+  position:sticky;top:0;z-index:20;height:66px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:space-between;padding:0 28px;
+  background:rgba(10,15,13,0.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);
+}
+.greet-block{display:flex;flex-direction:column;line-height:1.3;}
+.greet-title{font-family:var(--font-display);font-weight:600;font-size:16px;}
+.greet-dates{display:flex;gap:10px;font-family:var(--font-mono);font-size:11.5px;color:var(--text-muted);margin-top:2px;}
+.greet-dates span{display:flex;align-items:center;gap:4px;}
+.greet-dates .hijri{color:var(--gold);}
+.topbar-actions{display:flex;align-items:center;gap:10px;}
+.search-btn{
+  display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);
+  padding:8px 12px;border-radius:var(--r-sm);color:var(--text-muted);font-size:12.5px;min-width:220px;
+}
+.search-btn kbd{margin-right:auto;font-family:var(--font-mono);font-size:10.5px;background:var(--surface-raised);border:1px solid var(--border);border-radius:4px;padding:1px 6px;color:var(--text-faint);}
+.icon-btn{width:36px;height:36px;border-radius:var(--r-sm);background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text-muted);position:relative;transition:background .15s;}
+.icon-btn:hover{background:var(--surface-hover);color:var(--text);}
+.icon-btn svg{width:17px;height:17px;}
+.badge-dot{position:absolute;top:6px;left:6px;width:6px;height:6px;border-radius:50%;background:var(--red);}
+.content{padding:26px 28px 60px;display:flex;flex-direction:column;gap:22px;animation:rise .35s ease;}
+@keyframes rise{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+h2.section-title{font-family:var(--font-display);font-weight:600;font-size:15px;margin:0 0 2px;display:flex;align-items:center;gap:8px;}
+p.section-sub{color:var(--text-muted);font-size:12.5px;margin:0;}
+.motif{position:absolute;inset:0;opacity:.05;pointer-events:none;}
+
+/* ---------- KPI cards ---------- */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.kpi-card{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:18px 18px;}
+.kpi-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.kpi-icon{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;}
+.kpi-icon svg{width:17px;height:17px;}
+.kpi-value{font-family:var(--font-mono);font-size:26px;font-weight:500;}
+.kpi-label{font-size:12px;color:var(--text-muted);margin-top:4px;}
+
+/* ---------- panel ---------- */
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;}
+.panel-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:10px;}
+.panel-head-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.seg{display:flex;background:var(--surface-raised);border-radius:var(--r-sm);padding:3px;border:1px solid var(--border);}
+.seg button{border:none;background:transparent;color:var(--text-muted);font-size:12px;padding:6px 14px;border-radius:6px;transition:.15s;}
+.seg button.active{background:var(--emerald);color:#06160F;font-weight:500;}
+.btn{display:flex;align-items:center;gap:6px;background:var(--surface-raised);border:1px solid var(--border);color:var(--text);font-size:12.5px;padding:8px 14px;border-radius:var(--r-sm);transition:.15s;}
+.btn svg{width:14px;height:14px;}
+.btn:hover{background:var(--surface-hover);border-color:var(--border-strong);}
+.btn-primary{background:var(--emerald);border-color:var(--emerald);color:#06160F;font-weight:500;}
+.btn-primary:hover{background:#25BE7E;}
+.icon-btn-sm{width:30px;height:30px;border-radius:8px;background:var(--surface-raised);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text-muted);}
+.icon-btn-sm svg{width:14px;height:14px;}
+.icon-btn-sm:hover{color:var(--text);background:var(--surface-hover);}
+
+/* ---------- calendar ---------- */
+.cal-wrap{padding:14px 18px 18px;overflow-x:auto;}
+.cal-grid{display:grid;position:relative;}
+.cal-time{grid-column:1;color:var(--text-faint);font-family:var(--font-mono);font-size:10.5px;display:flex;align-items:flex-start;justify-content:center;padding-top:2px;border-top:1px solid var(--border);}
+.cal-daycol{border-top:1px solid var(--border);border-right:1px solid var(--border);position:relative;}
+.cal-daycol:last-child{border-left:1px solid var(--border);}
+.cal-dayhead{border-right:1px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;}
+.cal-dayhead:last-child{border-left:1px solid var(--border);}
+.cal-dayhead .dname{font-weight:500;}
+.cal-dayhead .dpill{display:flex;align-items:center;gap:5px;font-family:var(--font-mono);font-size:10px;color:var(--text-muted);}
+.cal-dayhead .dpill .h{color:var(--gold);}
+.cal-dayhead.today .dname{color:var(--emerald);}
+.event{position:absolute;left:3px;right:3px;border-radius:7px;padding:5px 7px;font-size:11px;line-height:1.35;overflow:hidden;border-right:2.5px solid var(--emerald);background:var(--emerald-soft);color:#CFEFDF;cursor:default;transition:filter .12s;}
+.event:hover{filter:brightness(1.18);}
+.event.blue{border-right-color:var(--blue);background:var(--blue-soft);color:#CBDFF6;}
+.event.gold{border-right-color:var(--gold);background:var(--gold-soft);color:#F1DFA0;}
+.event b{display:block;font-weight:500;font-size:11.5px;}
+.event span{font-family:var(--font-mono);font-size:9.5px;opacity:.8;}
+
+.evt-tooltip{position:fixed;z-index:200;display:none;max-width:250px;background:var(--surface-raised);border:1px solid var(--border-strong);border-radius:10px;padding:11px 13px;font-size:11.5px;line-height:1.6;box-shadow:0 16px 34px rgba(0,0,0,.5);pointer-events:none;}
+.evt-tooltip b{display:block;font-size:12.5px;font-weight:500;margin-bottom:3px;font-family:var(--font-display);}
+.evt-tooltip .evt-time{display:block;font-family:var(--font-mono);font-size:10.5px;color:var(--gold);margin-bottom:6px;}
+.evt-tooltip p{margin:0;color:var(--text-muted);}
+
+/* ---------- tables ---------- */
+.table-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:12.5px;}
+th{text-align:right;color:var(--text-faint);font-weight:500;font-size:11px;padding:10px 16px;border-bottom:1px solid var(--border);white-space:nowrap;}
+td{padding:12px 16px;border-bottom:1px solid var(--border);white-space:nowrap;}
+tr:last-child td{border-bottom:none;}
+tr.tbl-row:hover td{background:var(--surface-hover);}
+.dot-pri{width:8px;height:8px;border-radius:50%;display:inline-block;margin-left:7px;}
+.dot-pri.high{background:var(--red);}
+.dot-pri.med{background:var(--amber);}
+.dot-pri.low{background:var(--green-status);}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;padding:4px 10px;border-radius:20px;font-weight:500;}
+.badge.green{background:var(--green-soft);color:var(--green-status);}
+.badge.amber{background:var(--amber-soft);color:var(--amber);}
+.badge.red{background:var(--red-soft);color:var(--red);}
+.badge.blue{background:var(--blue-soft);color:var(--blue);}
+.badge.gray{background:var(--surface-raised);color:var(--text-muted);}
+.avatar{width:24px;height:24px;border-radius:50%;background:var(--surface-raised);display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;color:var(--text-muted);margin-left:6px;}
+.progress-track{width:90px;height:6px;background:var(--surface-raised);border-radius:6px;overflow:hidden;display:inline-block;vertical-align:middle;margin-left:8px;}
+.progress-fill{height:100%;background:var(--emerald);}
+.searchbar{display:flex;align-items:center;gap:8px;background:var(--surface-raised);border:1px solid var(--border);border-radius:var(--r-sm);padding:7px 12px;min-width:200px;}
+.searchbar svg{width:14px;height:14px;color:var(--text-faint);flex-shrink:0;}
+.searchbar input{background:none;border:none;outline:none;color:var(--text);font-size:12.5px;width:100%;}
+.searchbar input::placeholder{color:var(--text-faint);}
+
+/* ---------- important dates ---------- */
+.dates-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.date-card{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:18px;display:flex;flex-direction:column;gap:10px;}
+.date-card .cd-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
+.date-card h3{font-family:var(--font-display);font-size:13.5px;font-weight:500;margin:0;line-height:1.4;}
+.countdown{font-family:var(--font-mono);font-size:28px;font-weight:500;}
+.countdown-label{font-size:11px;color:var(--text-muted);}
+.date-meta{display:flex;gap:14px;font-family:var(--font-mono);font-size:11px;color:var(--text-muted);border-top:1px solid var(--border);padding-top:10px;}
+.date-meta .h{color:var(--gold);}
+.urg-pill{font-size:10.5px;padding:3px 9px;border-radius:20px;font-weight:500;flex-shrink:0;}
+
+/* ---------- empty state ---------- */
+.empty-wrap{min-height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;border-radius:var(--r-lg);border:1px solid var(--border);background:var(--surface);gap:14px;padding:40px;}
+.empty-icon{width:56px;height:56px;border-radius:16px;background:var(--emerald-soft);display:flex;align-items:center;justify-content:center;color:var(--emerald);}
+.empty-icon svg{width:26px;height:26px;}
+.empty-wrap h3{font-family:var(--font-display);font-weight:600;font-size:16px;margin:0;}
+.empty-wrap p{color:var(--text-muted);font-size:13px;max-width:320px;margin:0;line-height:1.6;}
+.soon-badge{font-size:11px;color:var(--gold);background:var(--gold-soft);padding:4px 12px;border-radius:20px;font-weight:500;}
+
+/* ---------- floating AI assistant ---------- */
+.ai-fab{position:fixed;bottom:26px;left:26px;z-index:50;width:54px;height:54px;border-radius:50%;background:linear-gradient(160deg,var(--emerald),var(--emerald-deep));display:flex;align-items:center;justify-content:center;color:#06160F;border:none;box-shadow:0 8px 24px rgba(0,0,0,.4);transition:transform .15s;}
+.ai-fab:hover{transform:scale(1.06);}
+.ai-fab svg{width:24px;height:24px;}
+.ai-panel{position:fixed;bottom:92px;left:26px;z-index:50;width:340px;max-height:460px;background:rgba(18,25,23,0.85);backdrop-filter:blur(16px);border:1px solid var(--border-strong);border-radius:var(--r-lg);display:none;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.5);}
+.ai-panel.open{display:flex;}
+.ai-head{padding:14px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;}
+.ai-head b{font-family:var(--font-display);font-size:13px;font-weight:600;}
+.ai-body{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-height:180px;max-height:280px;}
+.ai-msg{max-width:85%;padding:9px 12px;border-radius:12px;font-size:12.5px;line-height:1.6;}
+.ai-msg.user{align-self:flex-start;background:var(--emerald-soft);color:#CFEFDF;border-bottom-left-radius:3px;}
+.ai-msg.bot{align-self:flex-end;background:var(--surface-raised);color:var(--text);border-bottom-right-radius:3px;}
+.ai-input-row{display:flex;gap:8px;padding:12px;border-top:1px solid var(--border);}
+.ai-input-row input{flex:1;background:var(--surface-raised);border:1px solid var(--border);border-radius:var(--r-sm);padding:9px 12px;color:var(--text);font-size:12.5px;outline:none;}
+.ai-send{width:36px;height:36px;border-radius:var(--r-sm);background:var(--emerald);border:none;display:flex;align-items:center;justify-content:center;color:#06160F;flex-shrink:0;}
+.ai-send svg{width:15px;height:15px;transform:scaleX(-1);}
+
+/* ---------- command palette / modals ---------- */
+.cmdk-overlay{position:fixed;inset:0;z-index:100;background:rgba(6,10,9,0.6);backdrop-filter:blur(4px);display:none;align-items:flex-start;justify-content:center;padding-top:10vh;overflow-y:auto;}
+.cmdk-overlay.open{display:flex;}
+.cmdk-box{width:520px;max-width:90vw;background:rgba(18,25,23,0.95);backdrop-filter:blur(18px);border:1px solid var(--border-strong);border-radius:var(--r-lg);overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.55);margin-bottom:10vh;}
+.cmdk-input-row{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--border);}
+.cmdk-input-row svg{width:16px;height:16px;color:var(--text-faint);}
+.cmdk-input-row input{flex:1;background:none;border:none;outline:none;color:var(--text);font-size:14px;}
+.cmdk-list{max-height:320px;overflow-y:auto;padding:8px;}
+.cmdk-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--r-sm);color:var(--text-muted);font-size:13px;}
+.cmdk-item svg{width:15px;height:15px;}
+.cmdk-item:hover,.cmdk-item.sel{background:var(--emerald-soft);color:var(--emerald);}
+.modal-title{font-family:var(--font-display);font-weight:600;font-size:14px;}
+.form-body{padding:16px;display:flex;flex-direction:column;gap:10px;}
+.form-row{display:flex;gap:10px;}
+.form-row>*{flex:1;}
+label.flabel{font-size:11.5px;color:var(--text-muted);margin-bottom:-4px;display:block;}
+.finput{width:100%;background:var(--surface-raised);border:1px solid var(--border);border-radius:8px;padding:9px 12px;color:var(--text);font-size:13px;outline:none;}
+.finput:focus{border-color:var(--border-strong);}
+select.finput{appearance:none;}
+textarea.finput{resize:vertical;min-height:64px;font-family:inherit;}
+
+/* ---------- states timeline ---------- */
+.tl-item{display:flex;gap:10px;}
+.tl-dot-col{display:flex;flex-direction:column;align-items:center;width:10px;}
+.tl-dot{width:9px;height:9px;border-radius:50%;background:var(--emerald);margin-top:5px;flex-shrink:0;}
+.tl-line{flex:1;width:1px;background:var(--border);margin-top:2px;}
+.tl-content{flex:1;padding-bottom:14px;}
+.tl-content .tl-time{font-family:var(--font-mono);font-size:10.5px;color:var(--gold);}
+.tl-content .tl-text{font-size:12.5px;margin-top:3px;line-height:1.5;}
+
+/* ---------- notif dropdown ---------- */
+.dropdown{position:absolute;top:44px;left:0;width:280px;background:var(--surface-raised);border:1px solid var(--border-strong);border-radius:var(--r);padding:6px;display:none;box-shadow:0 20px 40px rgba(0,0,0,.4);z-index:30;}
+.dropdown.open{display:block;}
+.dropdown-item{padding:10px 12px;border-radius:8px;font-size:12px;}
+.dropdown-item:hover{background:var(--surface-hover);}
+.dropdown-item b{display:block;font-size:12.5px;font-weight:500;margin-bottom:2px;}
+.dropdown-item span{color:var(--text-muted);font-size:11px;}
+
+.page{display:none;}
+.page.active{display:flex;flex-direction:column;gap:22px;}
+
+@media (max-width:1100px){
+  .kpi-grid{grid-template-columns:repeat(2,1fr);}
+  .dates-grid{grid-template-columns:repeat(2,1fr);}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+<defs>
+<symbol id="ic-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></symbol>
+<symbol id="ic-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></symbol>
+<symbol id="ic-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M12 20V4M20 20v-7"/></symbol>
+<symbol id="ic-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+<symbol id="ic-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 15l6-6M11 6l1-1a4 4 0 0 1 6 6l-1 1M13 18l-1 1a4 4 0 0 1-6-6l1-1"/></symbol>
+<symbol id="ic-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></symbol>
+<symbol id="ic-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path d="M14 2v5h5M8 13h8M8 17h5"/></symbol>
+<symbol id="ic-building" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 21V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v16M13 21v-9a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v9M8 8h.01M8 12h.01M4 21h16"/></symbol>
+<symbol id="ic-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20c0-3.5 2.9-6 6.5-6s6.5 2.5 6.5 6M16 5.2a3.2 3.2 0 0 1 0 6.2M21.5 20c0-3-2-5.3-4.7-5.9"/></symbol>
+<symbol id="ic-grad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8l10-4 10 4-10 4-10-4z"/><path d="M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5M22 8v6"/></symbol>
+<symbol id="ic-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h13a1 1 0 0 1 1 1v3M3 7v11a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-6a1 1 0 0 0-1-1h-4a2.5 2.5 0 0 0 0 5h4"/></symbol>
+<symbol id="ic-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+<symbol id="ic-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3v18M5 4h11l-2 4 2 4H5"/></symbol>
+<symbol id="ic-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 2.5h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6a7 7 0 0 0 0 2.4l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2l.5 2.6h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></symbol>
+<symbol id="ic-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+<symbol id="ic-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></symbol>
+<symbol id="ic-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+<symbol id="ic-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></symbol>
+<symbol id="ic-bot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 4h6"/><circle cx="9" cy="14" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="14" r="1.2" fill="currentColor" stroke="none"/></symbol>
+<symbol id="ic-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+<symbol id="ic-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></symbol>
+<symbol id="ic-google" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></symbol>
+<symbol id="ic-star8" viewBox="0 0 100 100" fill="currentColor"><path d="M50 2 61 30 90 20 71 45 98 50 71 55 90 80 61 70 50 98 39 70 10 80 29 55 2 50 29 45 10 20 39 30z"/></symbol>
+</defs>
+</svg>
+
+<div class="evt-tooltip" id="evtTooltip"></div>
+
+<div class="app">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+<div class="brand" style="display: flex; align-items: center; gap: 12px; padding: 6px 8px 22px;">
+      <div class="brand-logo-container" style="width: auto; height: 100px; border-radius: 10px; background: #e0dfdf; display: flex; align-items: center; justify-content: center; padding: 4px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); flex-shrink: 0;">
+        <img src="شعار خيركم.png" alt="شعار خيركم" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+      </div>
+      <!-- <div class="brand-text" style="display: flex; flex-direction: column; line-height: 1.25;">
+        <span class="brand-title" style="font-family: var(--font-display); font-weight: 600; font-size: 15px;">خيركم</span>
+        <span class="brand-sub" style="font-size: 11px; color: var(--text-muted); letter-spacing: .02em;">Executive OS</span>
+      </div> -->
+    </div>
+    <ul class="nav" id="navList">
+      <li class="nav-item active" data-page="dashboard"><svg><use href="#ic-grid"/></svg>لوحة التحكم</li>
+      <li class="nav-item" data-page="stats"><svg><use href="#ic-chart"/></svg>الإحصائيات الربعية للشؤون الإسلامية</li>
+      <li class="nav-item" data-page="partnerships"><svg><use href="#ic-link"/></svg>الشراكات</li>
+      <li class="nav-item" data-page="initiatives"><svg><use href="#ic-spark"/></svg>المبادرات</li>
+      <li class="nav-item" data-page="planA"><svg><use href="#ic-doc"/></svg>الخطة التنفيذية</li>
+      <li class="nav-item" data-page="planB"><svg><use href="#ic-doc"/></svg>المخرجات التعليمية</li>
+      <li class="nav-divider"></li>
+      <li class="nav-item" data-page="dates"><svg><use href="#ic-flag"/></svg>التواريخ المهمة</li>
+      <li class="nav-item" data-page="settings"><svg><use href="#ic-settings"/></svg>الإعدادات</li>
+    </ul>
+    <div class="sidebar-foot">
+      <div class="google-pill" id="sidebarGooglePill" style="cursor:pointer;" onclick="goTo('settings')"><svg width="15" height="15"><use href="#ic-google"/></svg><span class="dot" id="sidebarGoogleDot" style="background:var(--text-faint);"></span><span id="sidebarGoogleText">غير متصل بجوجل</span></div>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN ================= -->
+  <div class="main">
+    <div class="topbar">
+      <!-- <div class="greet-block">
+        <span class="greet-title" id="greetTitle">مساء الخير، أ. سعيد</span>
+        <div class="greet-dates">
+          <span class="hijri" id="hijriDate"></span>
+          <span>·</span>
+          <span id="gregDate"></span>
+        </div>
+      </div> -->
+      <div class="topbar-actions">
+        <button class="search-btn" id="quickSearchBtn"><svg width="14" height="14"><use href="#ic-search"/></svg>بحث سريع...<kbd>Ctrl K</kbd></button>
+        <div style="position:relative;">
+          <button class="icon-btn" id="notifBtn"><svg><use href="#ic-bell"/></svg><span class="badge-dot"></span></button>
+          <div class="dropdown" id="notifDropdown">
+            <div class="dropdown-item"><b>تعارض في المواعيد</b><span>لديك اجتماعان الساعة 11:00 صباحًا غدًا</span></div>
+            <div class="dropdown-item"><b>مهمة متأخرة</b><span>مراجعة تقرير الوزارة تجاوزت الموعد النهائي</span></div>
+            <div class="dropdown-item"><b>تذكير اجتماع</b><span>اجتماع مجلس الإدارة بعد 30 دقيقة</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content">
+      
+
+      <!-- ============ DASHBOARD ============ -->
+      <section class="page active" id="page-dashboard">
+
+<div class="dashboard-main-header" style="background: linear-gradient(90deg, transparent, var(--surface), transparent); padding: 24px; border-radius: var(--r-lg); border-bottom: 3px solid var(--emerald); margin-bottom: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 12px;">
+          <div class="header-combined-title" style="display: flex; align-items: center; justify-content: center; gap: 100px; flex-wrap: wrap;">
+            
+            <div style="text-align: center;">
+              <h1 style="font-family: var(--font-display); font-size: 60px; font-weight: 700; margin: 0; color: #fff; line-height: 1.1;">إحصائية خيركم</h1>
+              <strong><p style="color: var(--text-muted); font-size: 18px; margin: 8px 0 0 0;">نظام الإشراف التنفيذي والمؤشرات الشاملة لمكتب المدير العام</p></strong>
+            </div>
+
+<div class="header-logo-wrap floating-logo" style="width: 170px; height: 100px; border-radius: var(--r); background: #ffffff; display: flex; align-items: center; justify-content: center; padding: 8px; box-shadow: 0 15px 30px rgba(0,0,0,0.35); transition: all 0.3s ease;">
+              <img src="شعار خيركم.png" alt="شعار خيركم" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+            </div>
+
+          </div>
+        </div>
+        
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-top"><div class="kpi-icon" style="background:var(--emerald-soft);color:var(--emerald);"><svg><use href="#ic-cal"/></svg></div></div>
+            <div class="kpi-value">7</div>
+            <div class="kpi-label">اجتماعات هذا الأسبوع</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top"><div class="kpi-icon" style="background:var(--blue-soft);color:var(--blue);"><svg><use href="#ic-clock"/></svg></div></div>
+            <div class="kpi-value">3</div>
+            <div class="kpi-label">مواعيد اليوم</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top"><div class="kpi-icon" style="background:var(--gold-soft);color:var(--gold);"><svg><use href="#ic-doc"/></svg></div></div>
+            <div class="kpi-value">12</div>
+            <div class="kpi-label">المهام المفتوحة</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top"><div class="kpi-icon" style="background:var(--red-soft);color:var(--red);"><svg><use href="#ic-flag"/></svg></div></div>
+            <div class="kpi-value">2</div>
+            <div class="kpi-label">المهام المتأخرة</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-head-left">
+              <svg width="16" height="16" style="color:var(--emerald)"><use href="#ic-cal"/></svg>
+              <span style="font-family:var(--font-display);font-weight:600;font-size:14px;">تقويم هذا الأسبوع</span>
+            </div>
+            <div class="panel-head-left">
+              <div class="seg"><button class="active">أسبوع</button><button>يوم</button></div>
+              <button class="btn btn-primary" onclick="openApptModal()"><svg><use href="#ic-plus"/></svg>موعد جديد</button>
+            </div>
+          </div>
+          <div class="cal-wrap"><div id="calGridDashboard"></div></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-head-left">
+              <svg width="16" height="16" style="color:var(--gold)"><use href="#ic-clock"/></svg>
+              <span style="font-family:var(--font-display);font-weight:600;font-size:14px;">المواعيد المسائية</span>
+              <span class="badge gray" style="margin-right:4px;">بعد 4:00 م</span>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>الموعد</th><th>اليوم</th><th>الوقت</th><th>الوصف</th></tr></thead>
+              <tbody id="eveningApptsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-head-left">
+              <svg width="16" height="16" style="color:var(--emerald)"><use href="#ic-doc"/></svg>
+              <span style="font-family:var(--font-display);font-weight:600;font-size:14px;">المهام</span>
+            </div>
+            <div class="panel-head-left">
+              <div class="searchbar"><svg><use href="#ic-search"/></svg><input placeholder="بحث في المهام..." oninput="filterTable(this,'tasksBody')"></div>
+              <button class="btn btn-primary" onclick="openNewTaskModal()"><svg><use href="#ic-plus"/></svg>مهمة جديدة</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>الأولوية</th><th>المهمة</th><th>المسؤول</th><th>الموعد النهائي</th><th>الحالة</th><th>السجل</th></tr></thead>
+              <tbody id="tasksBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ============ IMPORTANT DATES ============ -->
+      <section class="page" id="page-dates">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;">
+          <div>
+            <h2 class="section-title"><svg width="16" height="16" style="color:var(--gold)"><use href="#ic-flag"/></svg>التواريخ المهمة</h2>
+            <p class="section-sub">مواعيد ومحطات تنظيمية طويلة المدى مع عدّاد تنازلي وتذكيرات تلقائية</p>
+          </div>
+          <button class="btn btn-primary" onclick="openDateModal()"><svg><use href="#ic-plus"/></svg>تاريخ جديد</button>
+        </div>
+        <div class="dates-grid" id="datesGrid"></div>
+      </section>
+
+      <!-- ============ PARTNERSHIPS ============ -->
+      <section class="page" id="page-partnerships">
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-head-left">
+              <svg width="16" height="16" style="color:var(--emerald)"><use href="#ic-link"/></svg>
+              <span style="font-family:var(--font-display);font-weight:600;font-size:14px;">الشراكات</span>
+            </div>
+            <div class="panel-head-left">
+              <div class="searchbar"><svg><use href="#ic-search"/></svg><input placeholder="بحث..." oninput="filterTable(this,'partBody')"></div>
+              <button class="btn btn-primary"><svg><use href="#ic-plus"/></svg>شراكة جديدة</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>الاسم</th><th>نوع الجهة</th><th>التاريخ</th><th>الأهداف</th><th>الحالة</th><th>جهة الاتصال</th></tr></thead>
+              <tbody id="partBody">
+                <tr class="tbl-row"><td>مؤسسة التعليم الأهلي</td><td>قطاع تعليمي</td><td style="font-family:var(--font-mono)">15 مايو</td><td>دعم المنح الدراسية</td><td><span class="badge green">نشطة</span></td><td>أ. فيصل الدوسري</td></tr>
+                <tr class="tbl-row"><td>شركة الاتصالات المتحدة</td><td>قطاع خاص</td><td style="font-family:var(--font-mono)">02 أبريل</td><td>رعاية البرامج الرقمية</td><td><span class="badge amber">قيد التفاوض</span></td><td>أ. منى الشمري</td></tr>
+                <tr class="tbl-row"><td>الهيئة العامة للأوقاف</td><td>جهة حكومية</td><td style="font-family:var(--font-mono)">18 مارس</td><td>تمويل مشاريع الأوقاف</td><td><span class="badge green">نشطة</span></td><td>أ. خالد المطيري</td></tr>
+                <tr class="tbl-row"><td>جمعية البر الخيرية</td><td>قطاع غير ربحي</td><td style="font-family:var(--font-mono)">10 فبراير</td><td>تبادل الخبرات التشغيلية</td><td><span class="badge gray">مؤرشفة</span></td><td>أ. ريم القرني</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ INITIATIVES ============ -->
+      <section class="page" id="page-initiatives">
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-head-left">
+              <svg width="16" height="16" style="color:var(--emerald)"><use href="#ic-spark"/></svg>
+              <span style="font-family:var(--font-display);font-weight:600;font-size:14px;">المبادرات</span>
+            </div>
+            <div class="panel-head-left">
+              <div class="searchbar"><svg><use href="#ic-search"/></svg><input placeholder="بحث..." oninput="filterTable(this,'initBody')"></div>
+              <button class="btn btn-primary"><svg><use href="#ic-plus"/></svg>مبادرة جديدة</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>المبادرة الرئيسية</th><th>اسم المبادرة</th><th>الإدارة</th><th>المجال</th><th>المستفيدون</th><th>التقدم</th><th>الحالة</th></tr></thead>
+              <tbody id="initBody">
+                <tr class="tbl-row"><td>التحول الرقمي</td><td>رقمنة ملفات المستفيدين</td><td>إدارة التحول الرقمي</td><td>تقني</td><td style="font-family:var(--font-mono)">1,200</td><td><span class="progress-track"><span class="progress-fill" style="width:70%"></span></span>70%</td><td><span class="badge amber">قيد التنفيذ</span></td></tr>
+                <tr class="tbl-row"><td>التمكين التعليمي</td><td>برنامج المنح الجامعية</td><td>المساعد للشؤون التعليمية</td><td>تعليمي</td><td style="font-family:var(--font-mono)">340</td><td><span class="progress-track"><span class="progress-fill" style="width:45%"></span></span>45%</td><td><span class="badge blue">قيد التنفيذ</span></td></tr>
+                <tr class="tbl-row"><td>الاستدامة المالية</td><td>تنويع مصادر التمويل</td><td>إدارة التسويق وتنمية الموارد</td><td>مالي</td><td style="font-family:var(--font-mono)">—</td><td><span class="progress-track"><span class="progress-fill" style="width:100%"></span></span>100%</td><td><span class="badge green">مكتملة</span></td></tr>
+                <tr class="tbl-row"><td>الحوكمة المؤسسية</td><td>تحديث لوائح المجلس</td><td>إدارة الاستراتيجية والتميز</td><td>إداري</td><td style="font-family:var(--font-mono)">—</td><td><span class="progress-track"><span class="progress-fill" style="width:20%"></span></span>20%</td><td><span class="badge gray">لم تبدأ</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ EXECUTIVE PLAN ============ -->
+      <section class="page" id="page-planA">
+        <div>
+          <h2 class="section-title"><svg width="16" height="16" style="color:var(--emerald)"><use href="#ic-doc"/></svg>الخطة التنفيذية</h2>
+          <p class="section-sub">محاور الخطة التنفيذية للجمعية ونسب الإنجاز حسب كل محور</p>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-head-left">
+              <svg width="16" height="16" style="color:var(--emerald)"><use href="#ic-doc"/></svg>
+              <span style="font-family:var(--font-display);font-weight:600;font-size:14px;">محاور الخطة</span>
+            </div>
+            <div class="panel-head-left">
+              <button class="btn btn-primary"><svg><use href="#ic-plus"/></svg>محور جديد</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>المحور</th><th>المسؤول</th><th>الفترة الزمنية</th><th>نسبة الإنجاز</th><th>الحالة</th></tr></thead>
+              <tbody id="planABody">
+                <tr class="tbl-row"><td>الحوكمة والتميز المؤسسي</td><td>إدارة الاستراتيجية والتميز</td><td style="font-family:var(--font-mono)">2026 - 2027</td><td><span class="progress-track"><span class="progress-fill" style="width:35%"></span></span>35%</td><td><span class="badge amber">قيد التنفيذ</span></td></tr>
+                <tr class="tbl-row"><td>التحول الرقمي</td><td>إدارة التحول الرقمي</td><td style="font-family:var(--font-mono)">2026 - 2028</td><td><span class="progress-track"><span class="progress-fill" style="width:55%"></span></span>55%</td><td><span class="badge blue">قيد التنفيذ</span></td></tr>
+                <tr class="tbl-row"><td>الاستدامة المالية</td><td>إدارة التسويق وتنمية الموارد</td><td style="font-family:var(--font-mono)">2026</td><td><span class="progress-track"><span class="progress-fill" style="width:80%"></span></span>80%</td><td><span class="badge green">متقدم</span></td></tr>
+                <tr class="tbl-row"><td>تطوير الموارد البشرية</td><td>إدارة الموارد البشرية</td><td style="font-family:var(--font-mono)">2027</td><td><span class="progress-track"><span class="progress-fill" style="width:10%"></span></span>10%</td><td><span class="badge gray">لم تبدأ</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ EDUCATIONAL OUTPUTS ============ -->
+      <section class="page" id="page-planB">
+        <div>
+          <h2 class="section-title"><svg width="16" height="16" style="color:var(--emerald)"><use href="#ic-grad"/></svg>المخرجات التعليمية</h2>
+          <p class="section-sub">أبرز مؤشرات المخرجات التعليمية مقارنة بالمستهدف السنوي</p>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-head-left">
+              <svg width="16" height="16" style="color:var(--emerald)"><use href="#ic-grad"/></svg>
+              <span style="font-family:var(--font-display);font-weight:600;font-size:14px;">المؤشرات مقابل المستهدف</span>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>المؤشر</th><th>الفعلي (Q1 2026)</th><th>المستهدف السنوي</th><th>نسبة التحقق</th></tr></thead>
+              <tbody id="planBBody">
+                <tr class="tbl-row"><td>الحافظون لـ 5 أجزاء فأكثر</td><td style="font-family:var(--font-mono)">11,860</td><td style="font-family:var(--font-mono)">14,000</td><td><span class="progress-track"><span class="progress-fill" style="width:85%"></span></span>85%</td></tr>
+                <tr class="tbl-row"><td>عدد الخاتمين (الجميع)</td><td style="font-family:var(--font-mono)">388</td><td style="font-family:var(--font-mono)">500</td><td><span class="progress-track"><span class="progress-fill" style="width:78%"></span></span>78%</td></tr>
+                <tr class="tbl-row"><td>عدد الحلقات</td><td style="font-family:var(--font-mono)">3,840</td><td style="font-family:var(--font-mono)">4,200</td><td><span class="progress-track"><span class="progress-fill" style="width:91%"></span></span>91%</td></tr>
+                <tr class="tbl-row"><td>الأنشطة والبرامج الموافق عليها</td><td style="font-family:var(--font-mono)">361</td><td style="font-family:var(--font-mono)">400</td><td><span class="progress-track"><span class="progress-fill" style="width:90%"></span></span>90%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- <section class="page" id="page-stats">
+        <div>
+          <h2 class="section-title">
+            <svg width="16" height="16" style="color:var(--emerald)"><use href="#ic-chart"/></svg>
+            الإحصائية الربعية للشؤون الاسلامية
+          </h2>
+          <p class="section-sub">عرض وتحليل البيانات الربعية للمؤشرات التعليمية والبرامجية للجمعية</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-head-left">
+              <svg width="16" height="16" style="color:var(--emerald)"><use href="#ic-clock"/></svg>
+              <span style="font-family:var(--font-display);font-weight:600;font-size:14px;">الفترة الإحصائية</span>
+            </div>
+            <div class="panel-head-left">
+              <select id="quarterSelect" onchange="switchQuarter(this.value)" style="background:var(--surface-raised); border:1px solid var(--border); color:var(--text); padding:7px 14px; border-radius:var(--r-sm); outline:none; font-size:12.5px; font-family:inherit; cursor:pointer;">
+                <option value="q1_2026">الربع الأول 2026م (1/1 إلى 30/3)</option>
+                <option value="q4_2025">الربع الرابع 2025م</option>
+                <option value="q3_2025">الربع الثالث 2025م</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>المؤشر الإحصائي</th>
+                  <th style="text-align: left; padding-left: 32px;">القيمة</th>
+                </tr>
+              </thead>
+              <tbody id="statsTableBody">
+                </tbody>
+            </table>
+          </div>
+        </div>
+      </section> -->
+
+      <section class="page" id="page-stats">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;">
+          <div>
+            <h2 class="section-title">
+              <svg width="16" height="16" style="color:var(--emerald)"><use href="#ic-chart"/></svg>
+              الإحصائية الربعية للشؤون الإسلامية
+            </h2>
+            <p class="section-sub">المؤشرات التعليمية والبرامجية لجمعية خيركم حسب أرباع السنة</p>
+          </div>
+          <div>
+            <select id="quarterSelect" onchange="switchQuarter(this.value)" style="background:var(--surface-raised); border:1px solid var(--border-strong); color:var(--text); padding:9px 16px; border-radius:var(--r-sm); outline:none; font-size:13px; font-family:inherit; cursor:pointer; font-weight: 500;">
+              <option value="q1_2026">الربع الأول 2026م (1/1 إلى 30/3)</option>
+              <option value="q4_2025">الربع الرابع 2025م</option>
+              <option value="q3_2025">الربع الثالث 2025م</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="statsCardsContainer" style="grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px;">
+          </div>
+      </section>
+
+      <!-- ============ SETTINGS ============ -->
+      <section class="page" id="page-settings">
+        <div>
+          <h2 class="section-title"><svg width="16" height="16" style="color:var(--emerald)"><use href="#ic-settings"/></svg>الإعدادات</h2>
+          <p class="section-sub">ربط الحساب بجوجل ومزامنة المهام والمواعيد تلقائيًا</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-head-left">
+              <svg width="16" height="16" style="color:var(--emerald)"><use href="#ic-google"/></svg>
+              <span style="font-family:var(--font-display);font-weight:600;font-size:14px;">الربط مع Google</span>
+            </div>
+            <div class="panel-head-left">
+              <span class="badge gray" id="googleStatusBadge">غير متصل</span>
+            </div>
+          </div>
+          <div class="form-body">
+            <p style="color:var(--text-muted);font-size:12.5px;line-height:1.8;margin:0;">
+              لمزامنة المهام والمواعيد مباشرة مع Google Calendar و Google Tasks، أنشئ "OAuth Client ID" من
+              <span style="color:var(--emerald);">Google Cloud Console</span> (نوع Web application)، وأضف نطاق هذا الموقع ضمن
+              Authorized JavaScript origins، ثم الصقه هنا. لا تُشارك هذه القيمة، ويبقى الاتصال محفوظًا في هذه الجلسة فقط.
+            </p>
+            <div><label class="flabel">Google OAuth Client ID</label><input id="googleClientIdInput" class="finput" placeholder="xxxxxxxxxx-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.apps.googleusercontent.com"></div>
+            <div style="display:flex;gap:8px;margin-top:4px;">
+              <button class="btn btn-primary" id="googleConnectBtn" onclick="connectGoogle()"><svg><use href="#ic-google"/></svg>الاتصال بحساب Google</button>
+              <button class="btn" id="googleDisconnectBtn" onclick="disconnectGoogle()" style="display:none;">قطع الاتصال</button>
+            </div>
+            <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text-muted);margin-top:10px;">
+              <input type="checkbox" id="autoSyncToggle" style="width:15px;height:15px;">
+              مزامنة تلقائية للمهام والمواعيد الجديدة مع Google عند إضافتها
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ EMPTY-STATE PAGES ============ -->
+      <div id="emptyPagesRoot"></div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ================= FLOATING AI ASSISTANT ================= -->
+<button class="ai-fab" id="aiFab"><svg><use href="#ic-bot"/></svg></button>
+<div class="ai-panel" id="aiPanel">
+  <div class="ai-head">
+    <svg width="16" height="16" style="color:var(--emerald)"><use href="#ic-bot"/></svg>
+    <b>المساعد الذكي</b>
+  </div>
+  <div class="ai-body" id="aiBody">
+    <div class="ai-msg bot">مرحبًا، كيف يمكنني مساعدتك اليوم؟ جرّب: «ذكّرني قبل الاجتماع بـ30 دقيقة»</div>
+  </div>
+  <div class="ai-input-row">
+    <input id="aiInput" placeholder="اكتب طلبك..." onkeydown="if(event.key==='Enter')sendAi()">
+    <button class="ai-send" onclick="sendAi()"><svg><use href="#ic-send"/></svg></button>
+  </div>
+</div>
+
+<!-- ================= COMMAND PALETTE ================= -->
+<div class="cmdk-overlay" id="cmdkOverlay">
+  <div class="cmdk-box">
+    <div class="cmdk-input-row"><svg><use href="#ic-search"/></svg><input id="cmdkInput" placeholder="ابحث عن صفحة أو أمر..." autofocus></div>
+    <div class="cmdk-list" id="cmdkList"></div>
+  </div>
+</div>
+
+<!-- ================= NEW TASK MODAL ================= -->
+<div class="cmdk-overlay" id="taskOverlay">
+  <div class="cmdk-box" style="width:420px;">
+    <div class="cmdk-input-row" style="justify-content:space-between;">
+      <span class="modal-title">مهمة جديدة</span>
+      <button class="icon-btn-sm" onclick="closeNewTaskModal()"><svg><use href="#ic-x"/></svg></button>
+    </div>
+    <div class="form-body">
+      <div><label class="flabel">اسم المهمة</label><input id="newTaskName" class="finput" placeholder="مثال: مراجعة تقرير الربع الثالث"></div>
+      <div><label class="flabel">المسؤول</label><input id="newTaskAssignee" class="finput" placeholder="اسم الموظف"></div>
+      <div class="form-row">
+        <div><label class="flabel">الموعد النهائي</label><input id="newTaskDeadline" type="date" class="finput"></div>
+        <div><label class="flabel">الأولوية</label>
+          <select id="newTaskPriority" class="finput">
+            <option value="high">عالية</option>
+            <option value="med" selected>متوسطة</option>
+            <option value="low">منخفضة</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn btn-primary" style="justify-content:center;margin-top:6px;" onclick="submitNewTask()">إضافة المهمة</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= NEW APPOINTMENT MODAL ================= -->
+<div class="cmdk-overlay" id="apptOverlay">
+  <div class="cmdk-box" style="width:440px;">
+    <div class="cmdk-input-row" style="justify-content:space-between;">
+      <span class="modal-title">موعد جديد</span>
+      <button class="icon-btn-sm" onclick="closeApptModal()"><svg><use href="#ic-x"/></svg></button>
+    </div>
+    <div class="form-body">
+      <div><label class="flabel">عنوان الموعد</label><input id="aptTitle" class="finput" placeholder="مثال: اجتماع مع الإدارة المالية"></div>
+      <div class="form-row">
+        <div><label class="flabel">اليوم</label>
+          <select id="aptDay" class="finput">
+            <option value="0">الأحد</option><option value="1">الاثنين</option><option value="2">الثلاثاء</option>
+            <option value="3">الأربعاء</option><option value="4">الخميس</option><option value="5">الجمعة</option><option value="6">السبت</option>
+          </select>
+        </div>
+        <div><label class="flabel">اللون</label>
+          <select id="aptColor" class="finput">
+            <option value="">أخضر (افتراضي)</option>
+            <option value="blue">أزرق</option>
+            <option value="gold">ذهبي</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div><label class="flabel">وقت البدء</label><input id="aptStart" type="time" class="finput" value="10:00"></div>
+        <div><label class="flabel">وقت الانتهاء</label><input id="aptEnd" type="time" class="finput" value="11:00"></div>
+      </div>
+      <div><label class="flabel">الوصف</label><textarea id="aptDesc" class="finput" placeholder="تفاصيل الموعد، الحضور، جدول الأعمال..."></textarea></div>
+      <button class="btn btn-primary" style="justify-content:center;margin-top:6px;" onclick="submitNewAppt()">إضافة الموعد</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= TASK STATES MODAL ================= -->
+<div class="cmdk-overlay" id="statesOverlay">
+  <div class="cmdk-box" style="width:440px;">
+    <div class="cmdk-input-row" style="justify-content:space-between;">
+      <span class="modal-title">سجل الحالات — <span id="statesTaskTitle" style="color:var(--text-muted);font-weight:400;"></span></span>
+      <button class="icon-btn-sm" onclick="closeTaskStates()"><svg><use href="#ic-x"/></svg></button>
+    </div>
+    <div id="statesTimeline" style="max-height:260px;overflow-y:auto;padding:16px 16px 4px;"></div>
+    <div class="form-body" style="border-top:1px solid var(--border);padding-top:14px;">
+      <label class="flabel">حالة جديدة</label>
+      <input id="stateText" class="finput" placeholder="مثال: تم الرفع للمركز الوطني بانتظار الموافقة">
+      <label class="flabel">التاريخ والوقت (قابل للتعديل)</label>
+      <input id="stateTime" type="datetime-local" class="finput">
+      <button class="btn btn-primary" style="justify-content:center;margin-top:4px;" onclick="addTaskState()">إضافة الحالة</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= IMPORTANT DATE MODAL ================= -->
+<div class="cmdk-overlay" id="dateOverlay">
+  <div class="cmdk-box" style="width:420px;">
+    <div class="cmdk-input-row" style="justify-content:space-between;">
+      <span class="modal-title" id="dateModalTitle">تاريخ مهم جديد</span>
+      <button class="icon-btn-sm" onclick="closeDateModal()"><svg><use href="#ic-x"/></svg></button>
+    </div>
+    <div class="form-body">
+      <div><label class="flabel">عنوان التاريخ / المحطة</label><input id="impDateTitle" class="finput" placeholder="مثال: انتهاء عقد المقر"></div>
+      <div><label class="flabel">التاريخ</label><input id="impDateValue" type="date" class="finput"></div>
+      <div style="display:flex;gap:8px;margin-top:6px;">
+        <button class="btn btn-primary" style="justify-content:center;flex:1;" onclick="submitDate()">حفظ</button>
+        <button class="btn" id="deleteDateBtn" style="justify-content:center;display:none;color:var(--red);" onclick="deleteCurrentDate()">حذف</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script>
+/* ---------------- Hijri conversion (Kuwaiti algorithm, approximate) ---------------- */
+function gregorianToHijri(date){
+  var y=date.getFullYear(), m=date.getMonth()+1, d=date.getDate();
+  var jd=Math.floor((1461*(y+4800+Math.floor((m-14)/12)))/4)+Math.floor((367*(m-2-12*Math.floor((m-14)/12)))/12)-Math.floor((3*Math.floor((y+4900+Math.floor((m-14)/12))/100))/4)+d-32075;
+  var l=jd-1948440+10632;
+  var n=Math.floor((l-1)/10631);
+  l=l-10631*n+354;
+  var j=(Math.floor((10985-l)/5316))*(Math.floor((50*l)/17719))+(Math.floor(l/5670))*(Math.floor((43*l)/15238));
+  l=l-(Math.floor((30-j)/15))*(Math.floor((17719*j)/50))-(Math.floor(j/16))*(Math.floor((15238*j)/43))+29;
+  var month=Math.floor((24*l)/709);
+  var day=l-Math.floor((709*month)/24);
+  var year=30*n+j-30;
+  return {year:year,month:month,day:day};
+}
+var hijriMonths=["محرم","صفر","ربيع الأول","ربيع الآخر","جمادى الأولى","جمادى الآخرة","رجب","شعبان","رمضان","شوال","ذو القعدة","ذو الحجة"];
+var gregMonths=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+
+// function renderTopDates(){
+//   var now=new Date();
+//   var h=gregorianToHijri(now);
+//   document.getElementById('hijriDate').textContent=h.day+' '+hijriMonths[h.month-1]+' '+h.year+' هـ';
+//   document.getElementById('gregDate').textContent=now.getDate()+' '+gregMonths[now.getMonth()]+' '+now.getFullYear()+' م';
+//   var hr=now.getHours();
+//   var greet= hr<12 ? 'صباح الخير' : 'مساء الخير';
+//   document.getElementById('greetTitle').textContent=greet+'، أ. سعيد';
+// }
+// renderTopDates();
+
+/* ---------------- navigation ---------------- */
+var emptyPagesData=[
+  // {id:'stats',icon:'ic-chart',title:'الإحصائيات',desc:'لوحات تحليلية شاملة لأداء الجمعية ستظهر هنا قريبًا.'},
+  {id:'projects',icon:'ic-folder',title:'المشاريع والبرامج',desc:'إدارة كاملة للمشاريع والبرامج التشغيلية قيد التطوير.'},
+  {id:'reports',icon:'ic-doc',title:'التقارير',desc:'تقارير تنفيذية جاهزة للتصدير والمشاركة قريبًا.'},
+  {id:'employees',icon:'ic-users',title:'الموظفون',desc:'ملفات الموظفين والأداء الوظيفي ستُضاف قريبًا.'},
+  {id:'students',icon:'ic-grad',title:'الطلاب',desc:'متابعة المستفيدين من البرامج التعليمية قريبًا.'},
+  {id:'finance',icon:'ic-wallet',title:'المالية',desc:'التقارير المالية والميزانيات التفصيلية قريبًا.'},
+  {id:'correspondence',icon:'ic-mail',title:'المراسلات',desc:'أرشيف المراسلات الرسمية الصادرة والواردة قريبًا.'}
+];
+var root=document.getElementById('emptyPagesRoot');
+emptyPagesData.forEach(function(p){
+  var sec=document.createElement('section');
+  sec.className='page';
+  sec.id='page-'+p.id;
+  sec.innerHTML='<div class="empty-wrap"><svg class="motif" viewBox="0 0 100 100"><use href="#ic-star8" x="-10" y="-10" width="60" height="60"/><use href="#ic-star8" x="60" y="60" width="50" height="50"/></svg><div class="empty-icon"><svg><use href="#'+p.icon+'"/></svg></div><h3>'+p.title+'</h3><p>'+p.desc+'</p><span class="soon-badge">قريبًا</span></div>';
+  root.appendChild(sec);
+});
+
+var pageMeta={
+  students:'الطلاب',finance:'المالية',correspondence:'المراسلات',dates:'التواريخ المهمة',settings:'الإعدادات'
+};
+function goTo(id){
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});
+  var target=document.getElementById('page-'+id);
+  if(target)target.classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(function(n){n.classList.remove('active');});
+  var navEl=document.querySelector('.nav-item[data-page="'+id+'"]');
+  if(navEl)navEl.classList.add('active');
+}
+document.querySelectorAll('.nav-item').forEach(function(n){
+  n.addEventListener('click',function(){goTo(n.getAttribute('data-page'));});
+});
+
+/* ---------------- table filter ---------------- */
+function filterTable(input,bodyId){
+  var q=input.value.trim();
+  var rows=document.getElementById(bodyId).querySelectorAll('tr');
+  rows.forEach(function(r){ r.style.display = r.textContent.indexOf(q)>-1 ? '' : 'none'; });
+}
+
+/* ---------------- important dates ---------------- */
+var importantDates=[
+  {title:'انتهاء ترخيص جمعية خيركم',date:'2031-06-25'},
+  {title:'انتهاء عقد مقر الجمعية',date:'2026-12-01'},
+  {title:'موعد اعتماد الخطة الإستراتيجية',date:'2026-09-15'},
+  {title:'انتهاء شهادة ISO',date:'2027-03-10'},
+  {title:'انتهاء اعتماد الحوكمة',date:'2026-08-01'},
+  {title:'انتهاء عقود الشراكات الرئيسية',date:'2026-11-20'}
+];
+var datesGrid=document.getElementById('datesGrid');
+var today=new Date();
+function renderImportantDates(){
+  datesGrid.innerHTML='';
+  importantDates.forEach(function(item,idx){
+    var t=new Date(item.date);
+    var days=Math.ceil((t-today)/86400000);
+    var urgClass='green',urgLabel='بعيد المدى';
+    if(days<30){urgClass='red';urgLabel='عاجل';}
+    else if(days<90){urgClass='amber';urgLabel='قريب';}
+    var h=gregorianToHijri(t);
+    var card=document.createElement('div');
+    card.className='date-card';
+    card.innerHTML='<svg class="motif" viewBox="0 0 100 100"><use href="#ic-star8" x="55" y="-15" width="55" height="55"/></svg>'+
+      '<div class="cd-top"><h3>'+item.title+'</h3><div style="display:flex;align-items:center;gap:6px;flex-shrink:0;"><span class="urg-pill badge '+urgClass+'">'+urgLabel+'</span>'+
+      '<button class="icon-btn-sm" style="width:26px;height:26px;" onclick="openDateModal('+idx+')" aria-label="تعديل"><svg width="12" height="12"><use href="#ic-doc"/></svg></button></div></div>'+
+      '<div><span class="countdown">'+days+'</span><div class="countdown-label">يومًا متبقيًا</div></div>'+
+      '<div class="date-meta"><span class="h">'+h.day+' '+hijriMonths[h.month-1]+' '+h.year+' هـ</span><span>'+t.getDate()+' '+gregMonths[t.getMonth()]+' '+t.getFullYear()+' م</span></div>';
+    datesGrid.appendChild(card);
+  });
+}
+renderImportantDates();
+
+/* ---------------- add / edit important date modal ---------------- */
+var currentDateIdx=null;
+function openDateModal(idx){
+  currentDateIdx=(typeof idx==='number')?idx:null;
+  var overlay=document.getElementById('dateOverlay');
+  var titleInput=document.getElementById('impDateTitle');
+  var valueInput=document.getElementById('impDateValue');
+  var delBtn=document.getElementById('deleteDateBtn');
+  if(currentDateIdx!==null){
+    document.getElementById('dateModalTitle').textContent='تعديل التاريخ';
+    titleInput.value=importantDates[currentDateIdx].title;
+    valueInput.value=importantDates[currentDateIdx].date;
+    delBtn.style.display='flex';
+  }else{
+    document.getElementById('dateModalTitle').textContent='تاريخ مهم جديد';
+    titleInput.value='';
+    valueInput.value='';
+    delBtn.style.display='none';
+  }
+  overlay.classList.add('open');
+}
+function closeDateModal(){document.getElementById('dateOverlay').classList.remove('open');}
+function submitDate(){
+  var title=document.getElementById('impDateTitle').value.trim();
+  var dateVal=document.getElementById('impDateValue').value;
+  if(!title||!dateVal)return;
+  if(currentDateIdx!==null){
+    importantDates[currentDateIdx].title=title;
+    importantDates[currentDateIdx].date=dateVal;
+  }else{
+    importantDates.push({title:title,date:dateVal});
+  }
+  renderImportantDates();
+  closeDateModal();
+}
+function deleteCurrentDate(){
+  if(currentDateIdx===null)return;
+  importantDates.splice(currentDateIdx,1);
+  renderImportantDates();
+  closeDateModal();
+}
+document.getElementById('dateOverlay').addEventListener('click',function(e){if(e.target===this)closeDateModal();});
+
+/* ---------------- helpers ---------------- */
+function pad2(n){return String(n).padStart(2,'0');}
+function nowLocalInputValue(){
+  var d=new Date();
+  return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())+'T'+pad2(d.getHours())+':'+pad2(d.getMinutes());
+}
+function escapeHtml(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+/* ================= CALENDAR ================= */
+var dayHeaders=[
+  {name:'الأحد',h:'14 صفر',g:'5 يوليو',today:true},
+  {name:'الاثنين',h:'15 صفر',g:'6 يوليو'},
+  {name:'الثلاثاء',h:'16 صفر',g:'7 يوليو'},
+  {name:'الأربعاء',h:'17 صفر',g:'8 يوليو'},
+  {name:'الخميس',h:'18 صفر',g:'9 يوليو'},
+  {name:'الجمعة',h:'19 صفر',g:'10 يوليو'},
+  {name:'السبت',h:'20 صفر',g:'11 يوليو'}
+];
+var nextEventId=7;
+var calendarEvents=[
+  {id:1,day:0,title:'اجتماع مجلس الإدارة',start:10,end:11,desc:'مناقشة نتائج الربع الثاني واعتماد الميزانية التشغيلية للنصف الثاني من العام.',color:''},
+  {id:2,day:1,title:'مراجعة الميزانية',start:9,end:10,desc:'مراجعة تفصيلية لبنود الميزانية مع الإدارة المالية قبل رفعها لمجلس الإدارة.',color:'blue'},
+  {id:3,day:2,title:'اجتماع الشراكات',start:11,end:12.5,desc:'لقاء مع مؤسسة التعليم الأهلي لمناقشة تجديد اتفاقية المنح الدراسية.',color:'gold'},
+  {id:4,day:3,title:'ورشة التخطيط الاستراتيجي',start:9,end:12,desc:'ورشة عمل داخلية لتحديث الخطة الإستراتيجية للجمعية للأعوام الثلاثة القادمة.',color:''},
+  {id:5,day:4,title:'متابعة المشاريع',start:10,end:11,desc:'متابعة أسبوعية لمؤشرات تقدم المبادرات الجارية مع مديري المشاريع.',color:'blue'},
+  {id:6,day:4,title:'اجتماع الإدارة المالية',start:13,end:14,desc:'مناقشة التدفقات النقدية والمصروفات التشغيلية للشهر الحالي.',color:''}
+];
+
+function hourLabel(h){
+  var period=h<12?'ص':'م';
+  var hh=h%12; if(hh===0)hh=12;
+  return pad2(hh)+' '+period;
+}
+function fmtHM(dec){
+  var h=Math.floor(dec), m=Math.round((dec-h)*60);
+  var period=h<12?'ص':'م'; var hh=h%12; if(hh===0)hh=12;
+  return pad2(hh)+':'+pad2(m)+' '+period;
+}
+function fmtTimeRange(s,e){return fmtHM(s)+' – '+fmtHM(e);}
+
+function renderCalendar(containerId,rowH,startHour,endHour){
+  var slots=endHour-startHour;
+  var html='<div class="cal-grid" style="grid-template-columns:56px repeat(7,minmax(108px,1fr));grid-template-rows:52px repeat('+slots+','+rowH+'px);">';
+  html+='<div style="grid-column:1;grid-row:1;border-top:1px solid var(--border);"></div>';
+  dayHeaders.forEach(function(d){
+    html+='<div class="cal-dayhead'+(d.today?' today':'')+'"><span class="dname">'+d.name+'</span><span class="dpill"><span class="h">'+d.h+'</span><span>'+d.g+'</span></span></div>';
+  });
+  for(var h=startHour;h<endHour;h++){
+    html+='<div class="cal-time" style="grid-row:'+(h-startHour+2)+';">'+hourLabel(h)+'</div>';
+  }
+  dayHeaders.forEach(function(d,di){
+    var dayEvents=calendarEvents.filter(function(e){return e.day===di;});
+    var inner='';
+    dayEvents.forEach(function(e){
+      var top=(e.start-startHour)*rowH+2;
+      var height=(e.end-e.start)*rowH-4;
+      if(top<0||top+height>slots*rowH+40)return;
+      var timeLabel=fmtTimeRange(e.start,e.end);
+      inner+='<div class="event'+(e.color?(' '+e.color):'')+'" style="top:'+top+'px;height:'+Math.max(height,26)+'px;" data-desc="'+escapeHtml(e.desc)+'" data-title="'+escapeHtml(e.title)+'" data-time="'+timeLabel+'"><b>'+e.title+'</b><span>'+timeLabel+'</span></div>';
+    });
+    html+='<div class="cal-daycol" style="grid-column:'+(di+2)+';grid-row:2/'+(slots+2)+';">'+inner+'</div>';
+  });
+  html+='</div>';
+  var container=document.getElementById(containerId);
+  if(!container)return;
+  container.innerHTML=html;
+  attachEventTooltips(containerId);
+}
+
+var evtTooltip=document.getElementById('evtTooltip');
+function attachEventTooltips(containerId){
+  document.querySelectorAll('#'+containerId+' .event').forEach(function(el){
+    el.addEventListener('mouseenter',function(ev){
+      evtTooltip.innerHTML='<b>'+el.dataset.title+'</b><span class="evt-time">'+el.dataset.time+'</span><p>'+el.dataset.desc+'</p>';
+      evtTooltip.style.display='block';
+      positionTooltip(ev);
+    });
+    el.addEventListener('mousemove',positionTooltip);
+    el.addEventListener('mouseleave',function(){evtTooltip.style.display='none';});
+  });
+}
+function positionTooltip(ev){
+  var pad=14;
+  var x=ev.clientX, y=ev.clientY;
+  var maxX=window.innerWidth-260, maxY=window.innerHeight-140;
+  evtTooltip.style.left=Math.min(x+pad,maxX)+'px';
+  evtTooltip.style.top=Math.min(y+pad,maxY)+'px';
+}
+
+function renderEveningAppts(){
+  var body=document.getElementById('eveningApptsBody');
+  if(!body)return;
+  body.innerHTML='';
+  var evening=calendarEvents.filter(function(e){return e.start>=16;})
+    .sort(function(a,b){return a.day-b.day || a.start-b.start;});
+  if(evening.length===0){
+    body.innerHTML='<tr class="tbl-row"><td colspan="4" style="color:var(--text-faint);text-align:center;">لا توجد مواعيد مسائية هذا الأسبوع</td></tr>';
+    return;
+  }
+  evening.forEach(function(e){
+    var dayName=dayHeaders[e.day]?dayHeaders[e.day].name:'—';
+    var tr=document.createElement('tr');
+    tr.className='tbl-row';
+    tr.innerHTML=
+      '<td>'+e.title+'</td>'+
+      '<td>'+dayName+'</td>'+
+      '<td style="font-family:var(--font-mono)">'+fmtTimeRange(e.start,e.end)+'</td>'+
+      '<td style="white-space:normal;max-width:320px;color:var(--text-muted);">'+e.desc+'</td>';
+    body.appendChild(tr);
+  });
+}
+function refreshCalendars(){
+  renderCalendar('calGridDashboard',50,8,17);
+  renderEveningAppts();
+}
+refreshCalendars();
+
+function openApptModal(){document.getElementById('apptOverlay').classList.add('open');}
+function closeApptModal(){document.getElementById('apptOverlay').classList.remove('open');}
+function submitNewAppt(){
+  var title=document.getElementById('aptTitle').value.trim()||'موعد جديد';
+  var dayIdx=parseInt(document.getElementById('aptDay').value,10);
+  var color=document.getElementById('aptColor').value;
+  var startStr=document.getElementById('aptStart').value||'10:00';
+  var endStr=document.getElementById('aptEnd').value||'11:00';
+  var desc=document.getElementById('aptDesc').value.trim()||'لا يوجد وصف إضافي لهذا الموعد.';
+  function toDec(t){var p=t.split(':');return parseInt(p[0],10)+parseInt(p[1],10)/60;}
+  var start=toDec(startStr), end=toDec(endStr);
+  if(end<=start)end=start+1;
+  var newEvt={id:nextEventId++,day:dayIdx,title:title,start:start,end:end,desc:desc,color:color};
+  calendarEvents.push(newEvt);
+  refreshCalendars();
+  if(autoSyncEnabled())createGoogleCalendarEvent(newEvt);
+  closeApptModal();
+  document.getElementById('aptTitle').value='';
+  document.getElementById('aptDesc').value='';
+}
+document.getElementById('apptOverlay').addEventListener('click',function(e){if(e.target===this)closeApptModal();});
+
+/* ================= TASKS ================= */
+var nextTaskId=100;
+var tasksData=[
+  {id:1,priority:'high',priorityLabel:'عالية',name:'مراجعة تقرير الوزارة السنوي',assignee:'سارة العتيبي',initials:'س.ع',deadline:'08 يوليو',status:'red',statusLabel:'متأخرة',
+    states:[
+      {time:'2026-06-28T09:15',text:'تم استلام البريد من الوزارة'},
+      {time:'2026-07-01T11:40',text:'تم التحويل إلى الإدارة المالية للمراجعة'},
+      {time:'2026-07-04T16:05',text:'تم الرفع للمركز الوطني بانتظار الموافقة'}
+    ]},
+  {id:2,priority:'high',priorityLabel:'عالية',name:'اعتماد الميزانية التشغيلية',assignee:'محمد النمر',initials:'م.ن',deadline:'12 يوليو',status:'amber',statusLabel:'قيد التنفيذ',
+    states:[{time:'2026-06-30T10:00',text:'تم إنشاء المهمة'}]},
+  {id:3,priority:'med',priorityLabel:'متوسطة',name:'تحضير عرض مجلس الإدارة',assignee:'هند القحطاني',initials:'هـ.ق',deadline:'14 يوليو',status:'blue',statusLabel:'قيد التنفيذ',
+    states:[{time:'2026-07-02T09:00',text:'تم إنشاء المهمة'}]},
+  {id:4,priority:'med',priorityLabel:'متوسطة',name:'تحديث خطة الشراكات الاستراتيجية',assignee:'عبدالله الفارس',initials:'ع.ف',deadline:'18 يوليو',status:'gray',statusLabel:'لم تبدأ',
+    states:[{time:'2026-07-03T08:30',text:'تم إنشاء المهمة'}]},
+  {id:5,priority:'low',priorityLabel:'منخفضة',name:'أرشفة معاملات الربع الثاني',assignee:'لينا الحربي',initials:'ل.ح',deadline:'20 يوليو',status:'green',statusLabel:'مكتملة',
+    states:[{time:'2026-06-25T13:00',text:'تم إنشاء المهمة'},{time:'2026-06-29T15:20',text:'تم الأرشفة والإغلاق'}]},
+  {id:6,priority:'med',priorityLabel:'متوسطة',name:'🔍 متابعة تعيينات مسجد أسيد بن حضير',assignee:'غير محدد',initials:'—',deadline:'—',status:'gray',statusLabel:'لم تبدأ',
+    states:[{time:'2026-07-06T09:00',text:'تم إنشاء المهمة'}]},
+  {id:7,priority:'high',priorityLabel:'عالية',name:'🔍 متابعة طلب الخصم من مديوانية فؤاد حامد غباشي - أخوة المتبرع خالد غباشي (الأوقاف) — رقم المعاملة 17660 - جمال الدربي (الرئيس)',assignee:'غير محدد',initials:'—',deadline:'—',status:'red',statusLabel:'عاجل 🚨',
+    states:[{time:'2026-07-06T09:00',text:'تم إنشاء المهمة'}]},
+  {id:8,priority:'med',priorityLabel:'متوسطة',name:'🔍 متابعة نقل الأستاذ أحمد الرباعي إلى وكيل لمجمع الفرقان',assignee:'غير محدد',initials:'—',deadline:'—',status:'gray',statusLabel:'لم تبدأ',
+    states:[{time:'2026-07-06T09:00',text:'تم إنشاء المهمة'}]},
+  {id:9,priority:'high',priorityLabel:'عالية',name:'متابعة موضوع تعثر إعادة المياه إلى دار الفوز',assignee:'غير محدد',initials:'—',deadline:'—',status:'red',statusLabel:'عاجل 🚨',
+    states:[{time:'2026-07-06T09:00',text:'تم إنشاء المهمة'}]}
+];
+
+function renderTasks(){
+  var body=document.getElementById('tasksBody');
+  body.innerHTML='';
+  tasksData.forEach(function(t){
+    var sorted=t.states.slice().sort(function(a,b){return new Date(a.time)-new Date(b.time);});
+    var last=sorted[sorted.length-1];
+    var tr=document.createElement('tr');
+    tr.className='tbl-row';
+    tr.innerHTML=
+      '<td><span class="dot-pri '+t.priority+'"></span>'+t.priorityLabel+'</td>'+
+      '<td><div>'+t.name+'</div><div style="font-size:11px;color:var(--text-faint);margin-top:2px;white-space:normal;max-width:220px;">آخر تحديث: '+last.text+'</div></td>'+
+      '<td><span class="avatar">'+t.initials+'</span>'+t.assignee+'</td>'+
+      '<td style="font-family:var(--font-mono)">'+t.deadline+'</td>'+
+      '<td><span class="badge '+t.status+'">'+t.statusLabel+'</span></td>'+
+      '<td><button class="icon-btn-sm" onclick="openTaskStates('+t.id+')" aria-label="سجل الحالات"><svg><use href="#ic-clock"/></svg></button></td>';
+    body.appendChild(tr);
+  });
+}
+renderTasks();
+
+function openNewTaskModal(){document.getElementById('taskOverlay').classList.add('open');}
+function closeNewTaskModal(){document.getElementById('taskOverlay').classList.remove('open');}
+function fmtShortDate(raw){var d=new Date(raw+'T00:00:00');return d.getDate()+' '+gregMonths[d.getMonth()];}
+function submitNewTask(){
+  var name=document.getElementById('newTaskName').value.trim();
+  if(!name)return;
+  var assignee=document.getElementById('newTaskAssignee').value.trim()||'غير محدد';
+  var deadlineRaw=document.getElementById('newTaskDeadline').value;
+  var deadline=deadlineRaw?fmtShortDate(deadlineRaw):'—';
+  var pr=document.getElementById('newTaskPriority').value;
+  var prLabelMap={high:'عالية',med:'متوسطة',low:'منخفضة'};
+  var parts=assignee.split(' ').filter(Boolean);
+  var initials=parts.length? (parts[0][0]+'.'+(parts[1]?parts[1][0]:'')) : '—';
+  var newTask={
+    id:nextTaskId++,priority:pr,priorityLabel:prLabelMap[pr],
+    name:name,assignee:assignee,initials:initials,
+    deadline:deadline,status:'gray',statusLabel:'لم تبدأ',
+    states:[{time:nowLocalInputValue(),text:'تم إنشاء المهمة'}]
+  };
+  tasksData.unshift(newTask);
+  renderTasks();
+  if(autoSyncEnabled())createGoogleTask(newTask);
+  closeNewTaskModal();
+  document.getElementById('newTaskName').value='';
+  document.getElementById('newTaskAssignee').value='';
+  document.getElementById('newTaskDeadline').value='';
+}
+document.getElementById('taskOverlay').addEventListener('click',function(e){if(e.target===this)closeNewTaskModal();});
+
+/* ---------------- task states timeline ---------------- */
+var currentStatesTaskId=null;
+function fmtDateTime(iso){
+  var d=new Date(iso);
+  return d.getDate()+' '+gregMonths[d.getMonth()]+' — '+pad2(d.getHours())+':'+pad2(d.getMinutes());
+}
+function openTaskStates(id){
+  currentStatesTaskId=id;
+  var t=tasksData.find(function(x){return x.id===id;});
+  document.getElementById('statesTaskTitle').textContent=t.name;
+  renderStatesTimeline();
+  document.getElementById('stateText').value='';
+  document.getElementById('stateTime').value=nowLocalInputValue();
+  document.getElementById('statesOverlay').classList.add('open');
+}
+function closeTaskStates(){document.getElementById('statesOverlay').classList.remove('open');}
+function renderStatesTimeline(){
+  var t=tasksData.find(function(x){return x.id===currentStatesTaskId;});
+  if(!t)return;
+  var sorted=t.states.slice().sort(function(a,b){return new Date(a.time)-new Date(b.time);});
+  var wrap=document.getElementById('statesTimeline');
+  wrap.innerHTML='';
+  sorted.forEach(function(s,idx){
+    var item=document.createElement('div');
+    item.className='tl-item';
+    item.innerHTML='<div class="tl-dot-col"><div class="tl-dot"></div>'+(idx<sorted.length-1?'<div class="tl-line"></div>':'')+'</div><div class="tl-content"><div class="tl-time">'+fmtDateTime(s.time)+'</div><div class="tl-text">'+s.text+'</div></div>';
+    wrap.appendChild(item);
+  });
+}
+function addTaskState(){
+  var text=document.getElementById('stateText').value.trim();
+  if(!text)return;
+  var timeVal=document.getElementById('stateTime').value||nowLocalInputValue();
+  var t=tasksData.find(function(x){return x.id===currentStatesTaskId;});
+  t.states.push({time:timeVal,text:text});
+  document.getElementById('stateText').value='';
+  document.getElementById('stateTime').value=nowLocalInputValue();
+  renderStatesTimeline();
+  renderTasks();
+}
+document.getElementById('statesOverlay').addEventListener('click',function(e){if(e.target===this)closeTaskStates();});
+
+/* ---------------- command palette ---------------- */
+var cmdkOverlay=document.getElementById('cmdkOverlay');
+var cmdkList=document.getElementById('cmdkList');
+var cmdkInput=document.getElementById('cmdkInput');
+function buildCmdk(filter){
+  cmdkList.innerHTML='';
+  filter=(filter||'').trim();
+  Object.keys(pageMeta).forEach(function(id){
+    if(filter && pageMeta[id].indexOf(filter)===-1)return;
+    var item=document.createElement('div');
+    item.className='cmdk-item';
+    item.innerHTML='<svg><use href="#ic-chev" style="transform:scaleX(-1)"/></svg>الانتقال إلى '+pageMeta[id];
+    item.addEventListener('click',function(){goTo(id);closeCmdk();});
+    cmdkList.appendChild(item);
+  });
+}
+function openCmdk(){cmdkOverlay.classList.add('open');cmdkInput.value='';buildCmdk('');cmdkInput.focus();}
+function closeCmdk(){cmdkOverlay.classList.remove('open');}
+document.getElementById('quickSearchBtn').addEventListener('click',openCmdk);
+cmdkInput.addEventListener('input',function(){buildCmdk(cmdkInput.value);});
+cmdkOverlay.addEventListener('click',function(e){if(e.target===this)closeCmdk();});
+document.addEventListener('keydown',function(e){
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openCmdk();}
+  if(e.key==='Escape'){closeCmdk();closeApptModal();closeNewTaskModal();closeTaskStates();closeDateModal();}
+});
+
+/* ---------------- notifications dropdown ---------------- */
+var notifBtn=document.getElementById('notifBtn');
+var notifDropdown=document.getElementById('notifDropdown');
+notifBtn.addEventListener('click',function(e){e.stopPropagation();notifDropdown.classList.toggle('open');});
+document.addEventListener('click',function(){notifDropdown.classList.remove('open');});
+
+/* ---------------- AI assistant ---------------- */
+var aiFab=document.getElementById('aiFab');
+var aiPanel=document.getElementById('aiPanel');
+var aiBody=document.getElementById('aiBody');
+aiFab.addEventListener('click',function(){aiPanel.classList.toggle('open');});
+var aiResponses=[
+  {k:['ذكرني','تذكير'],r:'تم ضبط تذكير قبل الاجتماع بـ30 دقيقة عبر Google Calendar.'},
+  {k:['أضف اجتماع','اجتماع مع'],r:'تم إنشاء الاجتماع وإضافته إلى تقويم Google الخاص بك.'},
+  {k:['مهمة','أنشئ مهمة'],r:'تم إنشاء المهمة وإضافتها إلى قائمة المهام المفتوحة.'},
+  {k:['مواعيد مهمة','التواريخ المهمة'],r:'أقرب موعد مهم هو اعتماد الحوكمة خلال أقل من 30 يومًا.'},
+  {k:['لخص','ملخص'],r:'الأسبوع الماضي شهد 6 اجتماعات، أبرزها اجتماع مجلس الإدارة ومراجعة الميزانية.'},
+  {k:['تعارض'],r:'نعم، يوجد تعارض بين اجتماعين يوم غد الساعة 11:00 صباحًا.'},
+  {k:['اقترح وقت'],r:'الوقت الأنسب هو الثلاثاء الساعة 10:00 صباحًا، حيث تقويمك متاح بالكامل.'}
+];
+function sendAi(){
+  var input=document.getElementById('aiInput');
+  var text=input.value.trim();
+  if(!text)return;
+  var um=document.createElement('div');
+  um.className='ai-msg user';
+  um.textContent=text;
+  aiBody.appendChild(um);
+  input.value='';
+  var reply='تم استلام طلبك، سأقوم بتنفيذه وربطه بتقويم Google مباشرة.';
+  for(var i=0;i<aiResponses.length;i++){
+    for(var j=0;j<aiResponses[i].k.length;j++){
+      if(text.indexOf(aiResponses[i].k[j])>-1){reply=aiResponses[i].r;break;}
+    }
+  }
+  if(reply.indexOf('Google')>-1 && !googleAccessToken){
+    reply='هذا رد تجريبي فقط — لتنفيذ ذلك فعليًا في Google Calendar/Tasks، الرجاء الاتصال بحساب Google من صفحة الإعدادات أولًا.';
+  }
+  setTimeout(function(){
+    var bm=document.createElement('div');
+    bm.className='ai-msg bot';
+    bm.textContent=reply;
+    aiBody.appendChild(bm);
+    aiBody.scrollTop=aiBody.scrollHeight;
+  },350);
+  aiBody.scrollTop=aiBody.scrollHeight;
+}
+
+/* ================= GOOGLE INTEGRATION ================= */
+var googleTokenClient=null;
+var googleAccessToken=null;
+var GOOGLE_SCOPES='https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/tasks';
+
+function updateGoogleUI(connected){
+  var badge=document.getElementById('googleStatusBadge');
+  var connectBtn=document.getElementById('googleConnectBtn');
+  var disconnectBtn=document.getElementById('googleDisconnectBtn');
+  var pillDot=document.getElementById('sidebarGoogleDot');
+  var pillText=document.getElementById('sidebarGoogleText');
+  if(connected){
+    if(badge){badge.className='badge green';badge.textContent='متصل';}
+    if(connectBtn)connectBtn.style.display='none';
+    if(disconnectBtn)disconnectBtn.style.display='flex';
+    if(pillDot)pillDot.style.background='var(--green-status)';
+    if(pillText)pillText.textContent='متصل بحساب Google';
+  }else{
+    if(badge){badge.className='badge gray';badge.textContent='غير متصل';}
+    if(connectBtn)connectBtn.style.display='flex';
+    if(disconnectBtn)disconnectBtn.style.display='none';
+    if(pillDot)pillDot.style.background='var(--text-faint);';
+    if(pillText)pillText.textContent='غير متصل بجوجل';
+  }
+}
+function connectGoogle(){
+  var clientId=document.getElementById('googleClientIdInput').value.trim();
+  if(!clientId){alert('الرجاء إدخال Google OAuth Client ID أولًا.');return;}
+  if(typeof google==='undefined'||!google.accounts||!google.accounts.oauth2){
+    alert('تعذر تحميل مكتبة Google. تأكد من اتصال الإنترنت وأعد المحاولة.');
+    return;
+  }
+  googleTokenClient=google.accounts.oauth2.initTokenClient({
+    client_id:clientId,
+    scope:GOOGLE_SCOPES,
+    callback:function(resp){
+      if(resp && resp.access_token){
+        googleAccessToken=resp.access_token;
+        updateGoogleUI(true);
+      }else{
+        alert('تعذر إتمام الاتصال بحساب Google.');
+      }
+    }
+  });
+  googleTokenClient.requestAccessToken();
+}
+function disconnectGoogle(){
+  if(googleAccessToken && typeof google!=='undefined' && google.accounts){
+    google.accounts.oauth2.revoke(googleAccessToken,function(){});
+  }
+  googleAccessToken=null;
+  updateGoogleUI(false);
+}
+/* Finds the next real calendar date matching a weekday index (0=Sunday...6=Saturday), using today if it matches */
+function nextDateForWeekday(dayIdx){
+  var d=new Date();
+  var diff=(dayIdx-d.getDay()+7)%7;
+  d.setDate(d.getDate()+diff);
+  return d;
+}
+function createGoogleCalendarEvent(evt){
+  if(!googleAccessToken)return Promise.resolve(null);
+  var baseDate=nextDateForWeekday(evt.day);
+  var start=new Date(baseDate); start.setHours(Math.floor(evt.start),Math.round((evt.start%1)*60),0,0);
+  var end=new Date(baseDate); end.setHours(Math.floor(evt.end),Math.round((evt.end%1)*60),0,0);
+  return fetch('https://www.googleapis.com/calendar/v3/calendars/primary/events',{
+    method:'POST',
+    headers:{'Authorization':'Bearer '+googleAccessToken,'Content-Type':'application/json'},
+    body:JSON.stringify({summary:evt.title,description:evt.desc,start:{dateTime:start.toISOString()},end:{dateTime:end.toISOString()}})
+  }).catch(function(err){console.error('Google Calendar sync failed',err);});
+}
+function createGoogleTask(task){
+  if(!googleAccessToken)return Promise.resolve(null);
+  var body={title:task.name,notes:'الأولوية: '+task.priorityLabel+' | المسؤول: '+task.assignee};
+  return fetch('https://tasks.googleapis.com/tasks/v1/lists/@default/tasks',{
+    method:'POST',
+    headers:{'Authorization':'Bearer '+googleAccessToken,'Content-Type':'application/json'},
+    body:JSON.stringify(body)
+  }).catch(function(err){console.error('Google Tasks sync failed',err);});
+}
+function autoSyncEnabled(){
+  var el=document.getElementById('autoSyncToggle');
+  return !!(el && el.checked && googleAccessToken);
+}
+
+// /* ---------------- Quarterly Stats Logic (Islamic Affairs) ---------------- */
+// var quarterlyData = {
+//   q1_2026: [
+//     { label: "عدد الحلقات", value: "3,840" },
+//     { label: "عدد حلقات كبار السن الرجال", value: "134" },
+//     { label: "عدد حلقات كبار السن نساء", value: "387" },
+//     { label: "عدد الحافظين لخمسة أجزاء أو أكثر", value: "11,860" },
+//     { label: "عدد الطلاب السعوديين", value: "27,808" },
+//     { label: "عدد الطلاب غير السعوديين", value: "39,625" },
+//     { label: "عدد الخاتمين السعوديين", value: "37" },
+//     { label: "عدد الخاتمين غير السعوديين", value: "351" },
+//     { label: "عدد الجنسيات الموجودة", value: "39" },
+//     { label: "عدد المدرسين", value: "3,957" },
+//     { label: "عدد الموجهين", value: "275" },
+//     { label: "عدد الموظفين - السعوديين", value: "107" },
+//     { label: "عدد المنسوبين - الجميع (س - غ)", value: "202" },
+//     { label: "عدد المستفيدين", value: "67,706" },
+//     { label: "عدد الأنشطة والبرامج الموافق عليها", value: "361" }
+//   ],
+//   q4_2025: [
+//     { label: "عدد الحلقات", value: "3,710" },
+//     { label: "عدد حلقات كبار السن الرجال", value: "128" },
+//     { label: "عدد حلقات كبار السن نساء", value: "365" },
+//     { label: "عدد الحافظين لخمسة أجزاء أو أكثر", value: "11,200" },
+//     { label: "عدد الطلاب السعوديين", value: "26,950" },
+//     { label: "عدد الطلاب غير السعوديين", value: "38,410" },
+//     { label: "عدد الخاتمين السعوديين", value: "31" },
+//     { label: "عدد الخاتمين غير السعوديين", value: "320" },
+//     { label: "عدد الجنسيات الموجودة", value: "38" },
+//     { label: "عدد المدرسين", value: "3,820" },
+//     { label: "عدد الموجهين", value: "260" },
+//     { label: "عدد الموظفين - السعوديين", value: "104" },
+//     { label: "عدد المنسوبين - الجميع (س - غ)", value: "198" },
+//     { label: "عدد المستفيدين", value: "65,360" },
+//     { label: "عدد الأنشطة والبرامج الموافق عليها", value: "345" }
+//   ],
+//   q3_2025: [
+//     { label: "عدد الحلقات", value: "3,650" },
+//     { label: "عدد حلقات كبار السن الرجال", value: "120" },
+//     { label: "عدد حلقات كبار السن نساء", value: "350" },
+//     { label: "عدد الحافظين لخمسة أجزاء أو أكثر", value: "10,950" },
+//     { label: "عدد الطلاب السعوديين", value: "25,800" },
+//     { label: "عدد الطلاب غير السعوديين", value: "37,120" },
+//     { label: "عدد الخاتمين السعوديين", value: "28" },
+//     { label: "عدد الخاتمين غير السعوديين", value: "298" },
+//     { label: "عدد الجنسيات الموجودة", value: "38" },
+//     { label: "عدد المدرسين", value: "3,710" },
+//     { label: "عدد الموجهين", value: "250" },
+//     { label: "عدد الموظفين - السعوديين", value: "101" },
+//     { label: "عدد المنسوبين - الجميع (س - غ)", value: "195" },
+//     { label: "عدد المستفيدين", value: "62,920" },
+//     { label: "عدد الأنشطة والبرامج الموافق عليها", value: "310" }
+//   ]
+// };
+
+// function switchQuarter(quarterId) {
+//   var tbody = document.getElementById("statsTableBody");
+//   if (!tbody) return;
+//   tbody.innerHTML = "";
+//   var data = quarterlyData[quarterId] || [];
+//   data.forEach(function(row) {
+//     var tr = document.createElement("tr");
+//     tr.className = "tbl-row";
+//     tr.innerHTML = "<td>" + row.label + "</td><td style='text-align: left; padding-left: 32px; font-family: var(--font-mono); font-weight: 600; color: var(--emerald); font-size: 13.5px;'>" + row.value + "</td>";
+//     tbody.appendChild(tr);
+//   });
+// }
+// // تشغيل افتراضي عند تحميل اللوحة لاستعراض الربع الأول 2026
+// switchQuarter("q1_2026");
+
+
+/* ---------------- Quarterly Stats Cards Logic ---------------- */
+/* ---------------- Quarterly Stats Cards Logic ---------------- */
+var quarterlyCardsData = {
+  q1_2026: [
+    { label: "عدد الحلقات", value: "3,840", type: "edu" },
+    { label: "الحلقات في السجون", value: "0", type: "edu" },
+    { label: "الحلقات في دور الملاحظة", value: "43", type: "edu" },
+    { label: "الحلقات في الدفاع المدني", value: "11", type: "edu" },
+    { label: "حلقات كبار السن الرجال", value: "134", type: "edu" },
+    { label: "حلقات كبار السن نساء", value: "387", type: "edu" },
+    { label: "الحافظون لـ 5 أجزاء فأكثر", value: "11,860", type: "student" },
+    { label: "عدد الطلاب السعوديين", value: "27,808", type: "student" },
+    { label: "عدد الطلاب غير السعوديين", value: "39,625", type: "student" },
+    { label: "عدد الطلاب - الرجال", value: "256", type: "student" },
+    { label: "عدد الطلاب - الإناث", value: "0", type: "student" },
+    { label: "عدد الخاتمين السعوديين", value: "37", type: "grad" },
+    { label: "عدد الخاتمين غير السعوديين", value: "351", type: "grad" },
+    { label: "عدد الخاتمين - الرجال", value: "0", type: "grad" },
+    { label: "عدد الخاتمين - الإناث", value: "0", type: "grad" },
+    { label: "عدد الجنسيات الموجودة", value: "39", type: "global" },
+    { label: "عدد المدرسين", value: "3,957", type: "staff" },
+    { label: "عدد المعلمين - الرجال", value: "15", type: "staff" },
+    { label: "عدد المعلمين - الإناث", value: "0", type: "staff" },
+    { label: "عدد الموجهين", value: "275", type: "staff" },
+    { label: "عدد الموجهين - الرجال", value: "2", type: "staff" },
+    { label: "عدد الموجهين - الإناث", value: "0", type: "staff" },
+    { label: "عدد الموظفين - السعوديين", value: "107", type: "staff" },
+    { label: "عدد الموظفين - الرجال", value: "0", type: "staff" },
+    { label: "عدد الموظفين - الإناث", value: "0", type: "staff" },
+    { label: "المنسوبين - الجميع (س - غ)", value: "202", type: "staff" },
+    { label: "إجمالي عدد المستفيدين", value: "67,706", type: "summary" },
+    { label: "الأنشطة والبرامج الموافق عليها", value: "361", type: "prog" }
+  ],
+  q4_2025: [
+    { label: "عدد الحلقات", value: "3,720", type: "edu" },
+    { label: "حلقات كبار السن الرجال", value: "130", type: "edu" },
+    { label: "حلقات كبار السن نساء", value: "375", type: "edu" },
+    { label: "الحافظون لـ 5 أجزاء فأكثر", value: "11,450", type: "student" },
+    { label: "عدد الطلاب السعوديين", value: "26,900", type: "student" },
+    { label: "عدد الطلاب غير السعوديين", value: "38,110", type: "student" },
+    { label: "عدد الخاتمين السعوديين", value: "34", type: "grad" },
+    { label: "عدد الخاتمين غير السعوديين", value: "328", type: "grad" },
+    { label: "عدد الجنسيات الموجودة", value: "38", type: "global" },
+    { label: "عدد المدرسين", value: "3,810", type: "staff" },
+    { label: "عدد الموجهين", value: "265", type: "staff" },
+    { label: "عدد الموظفين - السعوديين", value: "105", type: "staff" },
+    { label: "المنسوبين - الجميع (س - غ)", value: "200", type: "staff" },
+    { label: "إجمالي عدد المستفيدين", value: "65,010", type: "summary" },
+    { label: "الأنشطة والبرامج الموافق عليها", value: "340", type: "prog" }
+  ],
+  q3_2025: [
+    { label: "عدد الحلقات", value: "3,610", type: "edu" },
+    { label: "حلقات كبار السن الرجال", value: "122", type: "edu" },
+    { label: "حلقات كبار السن نساء", value: "350", type: "edu" },
+    { label: "الحافظون لـ 5 أجزاء فأكثر", value: "10,980", type: "student" },
+    { label: "عدد الطلاب السعوديين", value: "25,400", type: "student" },
+    { label: "عدد الطلاب غير السعوديين", value: "37,200", type: "student" },
+    { label: "عدد الخاتمين السعوديين", value: "29", type: "grad" },
+    { label: "عدد الخاتمين غير السعوديين", value: "295", type: "grad" },
+    { label: "عدد الجنسيات الموجودة", value: "38", type: "global" },
+    { label: "عدد المدرسين", value: "3,740", type: "staff" },
+    { label: "عدد الموجهين", value: "250", type: "staff" },
+    { label: "عدد الموظفين - السعوديين", value: "102", type: "staff" },
+    { label: "المنسوبين - الجميع (س - غ)", value: "198", type: "staff" },
+    { label: "إجمالي عدد المستفيدين", value: "62,600", type: "summary" },
+    { label: "الأنشطة والبرامج الموافق عليها", value: "315", type: "prog" }
+  ]
+};
+
+var typeIcons = {
+  edu: { icon: "ic-building", bg: "var(--emerald-soft)", color: "var(--emerald)" },
+  student: { icon: "ic-grad", bg: "var(--blue-soft)", color: "var(--blue)" },
+  grad: { icon: "ic-spark", bg: "var(--gold-soft)", color: "var(--gold)" },
+  global: { icon: "ic-flag", bg: "var(--amber-soft)", color: "var(--amber)" },
+  staff: { icon: "ic-users", bg: "rgba(255,255,255,0.05)", color: "var(--text-muted)" },
+  summary: { icon: "ic-grid", bg: "var(--emerald-soft)", color: "var(--green-status)" },
+  prog: { icon: "ic-folder", bg: "var(--blue-soft)", color: "var(--blue)" }
+};
+
+function switchQuarter(quarterId) {
+  var container = document.getElementById("statsCardsContainer");
+  if (!container) return;
+  container.innerHTML = "";
+  var data = quarterlyCardsData[quarterId] || [];
+  
+  data.forEach(function(item) {
+    var meta = typeIcons[item.type] || typeIcons.edu;
+    var card = document.createElement("div");
+    card.className = "kpi-card";
+    card.style.transition = "transform 0.2s, border-color 0.2s";
+    card.style.cursor = "default";
+    
+    // إعطاء تمييز إضافي لبطاقة "إجمالي عدد المستفيدين" الكبرى
+    // if(item.type === 'summary') {
+    //   card.style.borderColor = 'var(--emerald)';
+    // }
+
+    card.innerHTML = 
+      '<div class="kpi-top">' +
+        '<div class="kpi-icon" style="background:' + meta.bg + '; color:' + meta.color + ';">' +
+          '<svg><use href="#' + meta.icon + '"/></svg>' +
+        '</div>' +
+      '</div>' +
+      '<div class="kpi-value" style="color: var(--text); font-size: 24px;">' + item.value + '</div>' +
+      '<div class="kpi-label" style="font-weight: 500; font-size: 12.5px; color: var(--text-muted);">' + item.label + '</div>';
+      
+    container.appendChild(card);
+  });
+}
+
+// تشغيل تلقائي لعرض بطاقات الربع الأول 2026 عند التحميل
+switchQuarter("q1_2026");
+</script>
+</body>
+</html>
